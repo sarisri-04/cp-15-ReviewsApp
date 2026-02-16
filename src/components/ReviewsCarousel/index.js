@@ -1,64 +1,80 @@
 // Write your code here
-
-// Write your code here
-import {useState} from 'react'
+import {Component} from 'react'
 import './index.css'
 
-const ReviewsCarousel = props => {
-  const {reviewsList} = props
-  const [currentIndex, setCurrentIndex] = useState(0)
-
-  const onClickLeftArrow = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(prevIndex => prevIndex - 1)
-    }
+class ReviewsCarousel extends Component {
+  state = {
+    currentIndex: 0,
   }
 
-  const onClickRightArrow = () => {
-    if (currentIndex < reviewsList.length - 1) {
-      setCurrentIndex(prevIndex => prevIndex + 1)
-    }
+  onClickLeftArrow = () => {
+    this.setState(prevState => {
+      if (prevState.currentIndex > 0) {
+        return {currentIndex: prevState.currentIndex - 1}
+      }
+      return null
+    })
   }
 
-  const {imgUrl, username, companyName, description} = reviewsList[currentIndex]
+  onClickRightArrow = () => {
+    const {reviewsList} = this.props
+    this.setState(prevState => {
+      if (prevState.currentIndex < reviewsList.length - 1) {
+        return {currentIndex: prevState.currentIndex + 1}
+      }
+      return null
+    })
+  }
 
-  return (
-    <div className="app-container">
-      <h1 className="heading">Reviews</h1>
-      <img src={imgUrl} alt={username} className="image" />
-      <div className="carousel-container">
-        <button
-          type="button"
-          data-testid="leftArrow"
-          className="arrow-button"
-          onClick={onClickLeftArrow}
-        >
-          <img
-            src="https://assets.ccbp.in/frontend/react-js/left-arrow-img.png"
-            alt="left arrow"
-            className="arrow-button"
-          />
-        </button>
+  render() {
+    const {reviewsList} = this.props
+    const {currentIndex} = this.state
 
-        <p className="person-name">{username}</p>
-        <button
-          type="button"
-          data-testid="rightArrow"
-          className="arrow-button"
-          onClick={onClickRightArrow}
-        >
-          <img
-            src="https://assets.ccbp.in/frontend/react-js/right-arrow-img.png"
-            alt="right arrow"
+    const {imgUrl, username, companyName, description} =
+      reviewsList[currentIndex]
+
+    return (
+      <div className="app-container">
+        <h1 className="heading">Reviews</h1>
+        <img src={imgUrl} alt={username} className="image" />
+
+        <div className="carousel-container">
+          <button
+            type="button"
+            data-testid="leftArrow"
             className="arrow-button"
-          />
-        </button>
+            onClick={this.onClickLeftArrow}
+          >
+            <img
+              src="https://assets.ccbp.in/frontend/react-js/left-arrow-img.png"
+              alt="left arrow"
+              className="arrow-image"
+            />
+          </button>
+
+          <p className="person-name">{username}</p>
+
+          <button
+            type="button"
+            data-testid="rightArrow"
+            className="arrow-button"
+            onClick={this.onClickRightArrow}
+          >
+            <img
+              src="https://assets.ccbp.in/frontend/react-js/right-arrow-img.png"
+              alt="right arrow"
+              className="arrow-image"
+            />
+          </button>
+        </div>
+
+        <p className="company-name">{companyName}</p>
+        <p className="description">{description}</p>
       </div>
-
-      <p className="company-name">{companyName}</p>
-      <p className="description">{description}</p>
-    </div>
-  )
+    )
+  }
 }
 
 export default ReviewsCarousel
+
+
