@@ -40,7 +40,7 @@ const ReviewsCarousel = props => {
           />
         </button>
 
-        <h1 className="person-name">{username}</h1>
+        <p className="person-name">{username}</p>
         <button
           type="button"
           data-testid="rightArrow"
